@@ -34,7 +34,7 @@ export function FreeModeCard() {
       <h2 id="trilha-livre">Trilha livre</h2>
       <p className="muted" style={{ marginTop: 0 }}>
         Ligada: os alunos da turma podem abrir <strong>qualquer uma das 20 fases</strong>, sem seguir a ordem. Cada fase continua exigindo
-        checklist, teste e reflexão para ser concluída, e tudo segue aparecendo no seu painel. Desligada: as fases abrem uma por vez.
+        checklist, teste e reflexão para ser concluída, e tudo segue aparecendo no seu painel. Desligada: as fases abrem uma por vez. Turmas novas já começam com a trilha livre ligada.
       </p>
       <ErrorAlert message={error} />
       <div className="grid grid-3">

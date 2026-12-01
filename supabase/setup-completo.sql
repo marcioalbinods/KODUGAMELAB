@@ -1159,3 +1159,11 @@ grant execute on function public.teacher_set_free_mode(uuid, boolean) to authent
 revoke all on function public.student_me() from public, anon;
 grant execute on function public.student_me() to authenticated;
 revoke all on function private.phase_unlocked(uuid, int) from public, anon, authenticated;
+
+-- ===== 20261201000006_fases_abertas_padrao.sql =====
+-- =====================================================================
+-- Todas as fases abertas por padrão: turmas existentes e novas ficam em "trilha livre".
+-- O professor ainda pode voltar à ordem das fases por turma no painel.
+-- =====================================================================
+alter table public.classes alter column free_mode set default true;
+update public.classes set free_mode = true where not free_mode;

@@ -359,7 +359,7 @@ function makeTeacherApi(): TeacherApi {
         const n = name.trim();
         if (!n || n.length > 60) fail('invalid_name');
         if (db.classes.some((c) => c.name === n)) fail('duplicate_class');
-        db.classes.push({ id: uuid(), name: n, schoolYear: schoolYear?.trim() || null, archived: false, freeMode: false, createdAt: now() });
+        db.classes.push({ id: uuid(), name: n, schoolYear: schoolYear?.trim() || null, archived: false, freeMode: true, createdAt: now() });
       });
     },
     async updateClass(id, patch) {

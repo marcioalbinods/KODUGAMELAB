@@ -28,6 +28,8 @@ export async function seedClass(names = ['Ana', 'Bruno']) {
   await b.teacher.createClass('7º A', '2026');
   const { classes } = await b.teacher.loadData();
   const codes = await b.teacher.createStudents(classes[0].id, names);
+  // Os testes de progressão usam a ordem das fases (a trilha livre vem ligada por padrão).
+  await b.teacher.setFreeMode(classes[0].id, false);
   await b.teacher.signOut();
   return codes;
 }

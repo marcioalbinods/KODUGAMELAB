@@ -11,6 +11,8 @@ async function setup() {
   await b.teacher.createClass('7º A', '2026');
   const { classes } = await b.teacher.loadData();
   const codes = await b.teacher.createStudents(classes[0].id, ['Ana', 'Bruno', '  ']);
+  expect(classes[0].freeMode).toBe(true);
+  await b.teacher.setFreeMode(classes[0].id, false);
   await b.teacher.signOut();
   return { b, codes, classId: classes[0].id };
 }

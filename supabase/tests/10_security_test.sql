@@ -48,7 +48,9 @@ set role authenticated;
 select set_config('request.jwt.claim.sub', 'a0000000-0000-0000-0000-00000000000a', false);
 select t.ok(public.is_teacher(), 'professor A é reconhecido como professor');
 insert into public.classes (name, school_year) values ('7º A', '2026');
+select t.ok((select free_mode from public.classes where name = '7º A'), 'turma nova já começa com todas as fases abertas');
 select t.ok((select teacher_id from public.classes where name = '7º A') = auth.uid(), 'turma criada com teacher_id = professor A');
+select public.teacher_set_free_mode((select id from public.classes where name = '7º A'), false);
 insert into t.codes (who, student_id, code)
   select case display_name when 'Ana' then 's1' else 's2' end, id, code
   from public.create_students((select id from public.classes where name = '7º A'), array['Ana', 'Bruno', '   ']);
@@ -194,6 +196,7 @@ select t.ok((public.student_login((select code from t.codes where who = 's2')) -
 reset role;
 
 -- ================= Trilha livre =================
+update public.classes set free_mode = false;
 set role authenticated;
 select set_config('request.jwt.claim.sub', 'b0000000-0000-0000-0000-00000000000b', false);
 select t.throws(format($$select public.teacher_set_free_mode(%L, true)$$, (select class_a from ids)), 'class_not_found', 'professor B não liga a trilha livre da turma do A');
